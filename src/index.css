@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme (ChatGPT-ish emerald accent) */
+:root {
+  --bg:  #f6f7f9;
+  --card:#ffffff;
+  --text:#0b1220;
+  --muted:#6b7280;
+  --ring:#10a37f; /* emerald */
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-[var(--bg)] text-[var(--text)];
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Nice scrollbar */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-lg; }
+*::-webkit-scrollbar-track { @apply bg-transparent; }
+
+/* Components */
+.msg        { @apply rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm; }
+.msg-user   { @apply bg-emerald-50 border border-emerald-100; }
+.msg-ai     { @apply bg-[var(--card)] border border-gray-200; }
+
+.input-card { @apply bg-[var(--card)] border border-gray-200 rounded-2xl shadow-md p-2; }
+
+.btn        { @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition; }
+.btn-primary{ @apply bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800; }
+.btn-ghost  { @apply hover:bg-gray-100; }
+
+.badge      { @apply inline-flex items-center gap-2 text-xs text-[var(--muted)]; }
